@@ -3,7 +3,7 @@
   "slug": "balanta",
   "name": "BALANTA — Blind, side-by-side evaluation of AI models in Romanian — prompts and votes kept in the open",
   "version": "0.2.1",
-  "updated": "2026-11-20",
+  "updated": "2026-11-22",
   "description": "Blind, side-by-side evaluation of AI models in Romanian — prompts and votes kept in the open",
   "egress": [],
   "permissions": [
@@ -15,8 +15,8 @@
   "storageKeys": [
     "balanta.state"
   ],
-  "sizeBytes": 477024,
-  "sha256": "fc91e7c94eea5060e0ef153edeaca063e4462d35b9927d473aca05aa6fbcbffd",
+  "sizeBytes": 477084,
+  "sha256": "830610b92a4b61e9286183da5058369aebda51e011228dd66eba8c0b0ba9ace9",
   "csp": {
     "present": true,
     "directives": {
@@ -27,7 +27,8 @@
       "base-uri": "'none'",
       "form-action": "'none'",
       "manifest-src": "'self'",
-      "worker-src": "'self'"
+      "worker-src": "'self'",
+      "upgrade-insecure-requests": "''"
     },
     "scriptInline": "hash",
     "connect": "'none'"
