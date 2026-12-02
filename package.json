@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Blind, side-by-side evaluation of AI models in Romanian: prompts and votes kept in the open.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "engines": {
     "node": ">=24"
   },
