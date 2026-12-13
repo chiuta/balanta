@@ -1,7 +1,7 @@
 {
   "name": "BALANTA",
   "short_name": "BALANTA",
-  "description": "Blind, side-by-side evaluation of AI models in Romanian — prompts and votes kept in the open",
+  "description": "BALANTA: blind, side-by-side evaluation of AI models in Romanian — prompts and votes kept in the open, free to use and reuse.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
