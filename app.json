@@ -15,8 +15,8 @@
   "storageKeys": [
     "balanta.state"
   ],
-  "sizeBytes": 531482,
-  "sha256": "78dd86494f7e5a0dc57ba530b1d2cf02de0328340da6c2fb2aab84c78531dae5",
+  "sizeBytes": 533920,
+  "sha256": "e4f77fe3a99449ffd5a243a3cf7ab537e39b94d2b80f87e03375a701a496ab14",
   "csp": {
     "present": true,
     "directives": {
