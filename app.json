@@ -15,13 +15,13 @@
   "storageKeys": [
     "balanta.state"
   ],
-  "sizeBytes": 533920,
-  "sha256": "e4f77fe3a99449ffd5a243a3cf7ab537e39b94d2b80f87e03375a701a496ab14",
+  "sizeBytes": 533913,
+  "sha256": "9e7f6b4b4a17b1d03aae103b9ac0ac985cb7d8994fecdec8dc6097cf63e2c465",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
-      "script-src": "sha256×7",
+      "script-src": "sha256×8",
       "style-src": "sha256×3",
       "img-src": "'self' data:",
       "base-uri": "'none'",
