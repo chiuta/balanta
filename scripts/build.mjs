@@ -464,6 +464,13 @@ export async function build(root, opts = {}) {
       // kitul poate readuce un style-src din marcajul PWA (hash-urile de la prima aplicare); ultimul cuvânt la hash-urile de stil îl are constructorul
       const fin = fs.readFileSync(file, 'utf8');
       if (missingStyleHashes(fin).length) { fs.writeFileSync(file, recomputeStyleHashes(fin)); res.changed = true; }
+      // bara «versiune nouă» (auto-update v2): «pwa apply» rescrie sw.js din șablon, deci unealta din hub pune la loc ascultătorul SKIP_WAITING și hash-ul paginii (ultimul pas: hash-ul se ia din pagina finală)
+      if (fs.existsSync(path.join(root, 'sw.js')) && fs.readFileSync(file, 'utf8').includes('<script id="fff-upd">')) {
+        const upd = path.join(kit, '..', 'tools', 'upgrade-upd.mjs');
+        if (!fs.existsSync(upd)) throw new Error(`lipsește ${upd}: fără el, sw.js ar rămâne fără actualizarea automată`);
+        const u = spawnSync(process.execPath, [upd, root], {encoding: 'utf8'});
+        if (u.status !== 0) throw new Error('upgrade-upd a eșuat: ' + (u.stderr || u.stdout).trim().slice(0, 600));
+      }
     }
   }
   return res;
