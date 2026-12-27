@@ -6,6 +6,13 @@ Formato: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](ht
 
 ## [Sin publicar]
 
+## [0.3.1] - 2026-12-27
+
+- The page script was blocked by the Content-Security-Policy: its SHA-256 hash was missing from `script-src` after the last edit, so the interface did not start. `index.html` was rebuilt from `src/` (hashes recomputed); checked in headless Chromium (0 CSP violations).
+- CI (`validate.yml`): read-only token (`permissions: contents: read`), actions pinned to full commit SHAs, `persist-credentials: false`.
+- SEO: canonical URL, Open Graph / Twitter card, JSON-LD `WebApplication`, referrer policy, `robots.txt`, `sitemap.xml`; meta description brought to 110–160 characters.
+- fff-kit 1.8.5: la barra de zoom ya no tapa controles; cancelar una importación y sincronizar ya no pierden datos.
+
 ## [0.2.1] - 2026-11-20
 
 ### Cambiado
