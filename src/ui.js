@@ -637,6 +637,13 @@ function boot() {
   S = loadState();
   window.addEventListener('pagehide', function () { if (saveTimer) saveNow(); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && saveTimer) saveNow(); });
+  // altă filă a scris sesiunea: o reîncarc, ca să nu-i suprascriu voturile și răspunsurile cu starea veche
+  window.addEventListener('storage', function (e) {
+    if (e.key !== STORE_KEY) return;
+    clearTimeout(saveTimer); saveTimer = 0;
+    S = loadState(); V.lastVote = null; V.task = null;
+    if (cur.L) { render(); flash(cur.L.t('s_synced')); }
+  });
 }
 function mount(el, lang) {
   cur.el = el; cur.lang = lang; cur.L = makeL(lang);
@@ -649,6 +656,7 @@ function mount(el, lang) {
   el.appendChild(h('p', { class: 'ba-intro', text: L.t('intro') }));
   el.appendChild(V.live);
   el.appendChild(V.main);
+  V.main.addEventListener('focusout', flushSave);   // răspunsul se salvează la ieșirea din câmp, nu doar după 300 ms
   var lim = h('section', { class: 'card rv in ba-card', id: 'ba-lim-card' }, [h('h2', { id: 'ba-lim-h', text: L.t('h_limits') }), h('ul', { class: 'ba-list' }, [1, 2, 3, 4, 5, 6].map(function (i) { return h('li', { text: L.t('lim_' + i) }); }))]);
   if (card && card.insertAdjacentElement) card.insertAdjacentElement('afterend', lim);
   render();
